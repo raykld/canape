@@ -1,0 +1,10 @@
+target/
+tmp/
+__pycache__/
+*.exe
+*.mp4
+CLAUDE.md
+.claude/
+# l'ancienne version, gardée en secours chez l'hôte
+/partage.py
+/Lancer.bat

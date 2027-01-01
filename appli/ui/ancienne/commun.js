@@ -1,0 +1,19 @@
+const $=i=>document.getElementById(i),calm=matchMedia('(prefers-reduced-motion:reduce)').matches,flat=matchMedia('(prefers-reduced-transparency:reduce),(prefers-contrast:more)').matches;
+const spring=getComputedStyle(document.documentElement).getPropertyValue('--ressort').trim(),move=(el,k,o)=>calm?null:el.animate(k,{duration:800,easing:spring,...o});
+// ---- vraie lentille : le bord du verre devie ce qu'il y a derriere (carte de deplacement calculee a la taille de l'element)
+const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('style','position:absolute;width:0;height:0');svg.setAttribute('aria-hidden','true');document.body.append(svg);const lenses={};
+function lensFor(w,h,r,bez,pow,blur){const id=`l${w}x${h}x${r}x${bez}x${pow}`;if(!lenses[id]){lenses[id]=1;const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d'),d=x.createImageData(w,h),a=d.data;
+ for(let j=0,p=0;j<h;j++)for(let i=0;i<w;i++,p+=4){const X=i+.5-w/2,Y=j+.5-h/2,qx=Math.abs(X)-w/2+r,qy=Math.abs(Y)-h/2+r,mx=Math.max(qx,0),my=Math.max(qy,0),l=Math.hypot(mx,my),dist=-(l+Math.min(Math.max(qx,qy),0)-r);
+  let nx=0,ny=0;if(l>0){nx=mx/l*Math.sign(X);ny=my/l*Math.sign(Y)}else if(qx>qy)nx=Math.sign(X);else ny=Math.sign(Y);
+  const t=Math.max(0,1-dist/bez),m=t*t;a[p]=128-nx*m*127;a[p+1]=128-ny*m*127;a[p+2]=128;a[p+3]=255}
+ x.putImageData(d,0,0);
+ svg.insertAdjacentHTML('beforeend',`<filter id="${id}" filterUnits="userSpaceOnUse" x="0" y="0" width="${w}" height="${h}" color-interpolation-filters="sRGB"><feImage href="${c.toDataURL()}" x="0" y="0" width="${w}" height="${h}" preserveAspectRatio="none" result="m"/><feDisplacementMap in="SourceGraphic" in2="m" scale="${pow}" xChannelSelector="R" yChannelSelector="G"/></filter>`)}
+ return `blur(${blur}px) url(#${id}) saturate(1.5)`}
+function lens(el,{bez=22,pow=70,blur=5}={}){if(flat)return;const go=()=>{const w=el.offsetWidth,h=el.offsetHeight;if(w<20||h<20)return;const r=Math.min(parseFloat(getComputedStyle(el).borderTopLeftRadius)||0,w/2,h/2);el.style.setProperty('--lentille',lensFor(w,h,Math.round(r),Math.min(bez,Math.round(h/2)),pow,blur))};let t;new ResizeObserver(()=>{clearTimeout(t);t=setTimeout(go,60)}).observe(el);go()}
+addEventListener('pointermove',e=>{const g=e.target.closest?.('.glass');if(g){const r=g.getBoundingClientRect();g.style.setProperty('--mx',e.clientX-r.left+'px');g.style.setProperty('--my',e.clientY-r.top+'px')}},{passive:true});
+// ---- choix a bascule
+function seg(el){const b=document.createElement('b');el.prepend(b);const go=()=>{const s=el.querySelector('input:checked+span');if(!s||!s.offsetWidth)return;const x=s.parentNode.offsetLeft;if(b.x!==undefined&&b.x!==x)move(b,[{scale:'1'},{scale:'1.22 .84',offset:.18},{scale:'1'}],{duration:620,easing:'ease-out'});b.x=x;b.style.width=s.offsetWidth+'px';b.style.transform=`translateX(${x}px)`};el.addEventListener('change',go);new ResizeObserver(go).observe(el);return go}
+// ---- canape : place 2 = le pc du jeu, au milieu
+const COL=['#ff9384','#8fd2ff','#f3f8f4','#c6b2ff','#86e0ae'],ini=n=>([...n.trim()][0]||'?').toUpperCase();
+function couch(plate){$('couch').innerHTML='<div class="arm"></div>'+COL.map(c=>`<div class="seat" style="--c:${c}"><div class="head"></div><div class="cush"></div><div class="plate glass">${plate}</div></div>`).join('')+'<div class="arm"></div>';return[...document.querySelectorAll('.seat')]}
+function bump(seat){const n=performance.now();if(n-(seat.t||0)<140)return;seat.t=n;move(seat.querySelector('.head'),[{transform:'none'},{transform:'scale(1.09,.88)',offset:.2},{transform:'none'}],{duration:480})}

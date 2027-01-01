@@ -1,0 +1,51 @@
+<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Canapé"><title>Canapé</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'self' blob:;style-src 'self' 'unsafe-inline';img-src data:;connect-src 'self' ws://127.0.0.1:*">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛋️</text></svg>">
+<link rel="stylesheet" href="style.css">
+<body>
+<div id="scene"><i></i><i></i><i></i><canvas id="amb" width="32" height="18"></canvas></div>
+
+<!-- chez l'hote -->
+<div id="app"><div id="grille">
+<header class="glass"><h1>Canapé</h1>
+<div class="inv"><small>Code</small><span id="code"></span><button class="btn" id="bamis" popovertarget="amis" hidden>Potes enregistrés</button><button class="btn" id="bregl" popovertarget="regl">Réglages</button><button class="btn" id="web" title="Pour un pote qui n'a pas l'appli : il joue depuis son navigateur">Lien web</button><button class="btn go" id="copy">Copier l'invitation</button></div>
+<p id="net" role="status"></p></header>
+<main><div id="tv"><canvas id="pv" width="480" height="270"></canvas><div id="off"><p>La télé est éteinte</p><div class="seg" id="secr" role="radiogroup" aria-label="Quel écran partager" hidden></div><button class="btn go" id="screen">Partager l'écran</button><span id="sv" role="status"></span></div></div></main>
+<div id="dock" class="glass"><button class="btn" id="audio">Ajouter le son du jeu</button><select id="src" class="choix" aria-label="Quel son envoyer"><option value="tout">Tout sauf Discord</option></select><span id="sa" role="status"><i class="dot"></i><span>Discord ne sera pas entendu.</span></span>
+<div class="opt"><span title="Chacun choisit sa qualité chez lui, jusqu'à cette limite">Image max</span><div class="seg" id="sres" role="radiogroup" aria-label="Qualité maximum de l'image"><label><input type="radio" name="res" value="720"><span>720p</span></label><label><input type="radio" name="res" value="1080"><span>1080p</span></label><label><input type="radio" name="res" value="1440" checked><span>1440p</span></label></div></div>
+<div class="opt"><span>Images/s</span><div class="seg" id="sfps" role="radiogroup" aria-label="Images par seconde"><label><input type="radio" name="fps" value="30"><span>30</span></label><label><input type="radio" name="fps" value="60" checked><span>60</span></label></div></div><button class="btn" id="cut" hidden>Couper l'écran</button></div>
+<div class="couch"></div></div></div>
+
+<!-- l'accueil, et l'attente chez un invite -->
+<div id="room"><div id="mid">
+<div id="join"><div class="head" id="me">?</div><form id="f" class="glass" novalidate><h1>Canapé<small id="ver"></small></h1><p class="s">Une place t'attend.</p><div id="mes" hidden></div><label class="f" for="n">Ton pseudo</label><input id="n" maxlength="20" autocomplete="off" spellcheck="false"><label class="f" for="c">Invitation</label><div class="coller"><input id="c" maxlength="4000" autocomplete="off" spellcheck="false" placeholder="Colle-la ici"><button type="button" class="btn" id="coller">Coller</button></div><button class="btn grand" id="go">Rejoindre</button><p class="ou"><span>ou</span></p><button type="button" class="btn grand creer" id="creer">Créer le canapé</button><p class="msg" id="msg" role="status"></p></form></div>
+<div id="wait" class="glass"><h2 id="hi">Tu es installé</h2><p id="wmsg" role="status"></p>
+<svg id="pad" viewBox="0 0 300 190" aria-hidden="true"><rect class="k" data-b="6" x="50" y="6" width="54" height="16" rx="8"/><rect class="k" data-b="7" x="196" y="6" width="54" height="16" rx="8"/><rect class="k" data-b="4" x="42" y="26" width="70" height="11" rx="5.5"/><rect class="k" data-b="5" x="188" y="26" width="70" height="11" rx="5.5"/>
+<path class="body" d="M78 42H222C258 42 272 72 284 124C292 160 276 184 256 180C236 176 226 148 206 142H94C74 148 64 176 44 180C24 184 8 160 16 124C28 72 42 42 78 42Z"/>
+<circle class="well" cx="82" cy="84" r="20"/><circle class="k" data-b="10" id="ls" cx="82" cy="84" r="13"/><circle class="well" cx="186" cy="118" r="20"/><circle class="k" data-b="11" id="rs" cx="186" cy="118" r="13"/>
+<rect class="k" data-b="12" x="108" y="99" width="12" height="14" rx="4"/><rect class="k" data-b="13" x="108" y="123" width="12" height="14" rx="4"/><rect class="k" data-b="14" x="94" y="112" width="14" height="12" rx="4"/><rect class="k" data-b="15" x="120" y="112" width="14" height="12" rx="4"/>
+<circle class="k" data-b="0" cx="222" cy="102" r="9"/><circle class="k" data-b="1" cx="240" cy="84" r="9"/><circle class="k" data-b="2" cx="204" cy="84" r="9"/><circle class="k" data-b="3" cx="222" cy="66" r="9"/>
+<rect class="k" data-b="8" x="126" y="70" width="16" height="8" rx="4"/><rect class="k" data-b="9" x="158" y="70" width="16" height="8" rx="4"/><circle class="k" data-b="16" cx="150" cy="58" r="6"/></svg>
+<span class="padl"><i class="dot"></i><span class="pt">Branche ta manette et appuie sur un bouton</span></span><button class="btn" id="part">Quitter</button></div>
+</div><div class="couch"></div></div>
+
+<!-- l'image, chez un invite -->
+<canvas id="v" width="1920" height="1080" tabindex="0" aria-label="L'écran partagé"></canvas>
+<div id="bar"><div id="grip"></div><div id="pill" class="glass"><span id="who" aria-hidden="true"></span><span id="s"></span><span class="padl"><i class="dot"></i><span class="pt">Pas de manette</span></span><label id="ql">Image<select id="qs" class="choix"><option value="auto" selected>Auto</option><option value="720">Fluide (720p)</option><option value="1080">Normale (1080p)</option><option value="1440">Max (1440p si le PC suit)</option></select></label><label id="vol">Son<input type="range" id="vs" min="0" max="100" value="100"></label><button class="btn" id="k" disabled>Clavier non autorisé</button><button class="btn" id="l">Souris pour jeu</button><button class="btn" id="fs">Plein écran</button><button class="btn" id="x">Quitter</button></div></div>
+<div id="amis" popover><b>Potes enregistrés</b><p>Ils te rejoignent sans code.</p><ul></ul></div>
+<div id="regl" popover><b>Réglages</b><p>Gardés pour les prochaines fois.</p>
+<label><span>Débit total<small>Ta box se partage entre les potes éloignés</small></span><select name="debit" class="choix"><option value="0">Auto</option><option value="10">10 Mb/s</option><option value="20">20 Mb/s</option><option value="30">30 Mb/s</option><option value="50">50 Mb/s</option><option value="100">100 Mb/s</option><option value="200">200 Mb/s</option><option value="300">300 Mb/s</option></select></label>
+<label><span>Manettes des potes<small>Xbox marche avec presque tous les jeux, PlayStation beaucoup moins</small></span><select name="ps4" class="choix"><option value="false">Xbox</option><option value="true">PlayStation</option></select></label>
+<label><span>Places</span><select name="places" class="choix"><option value="1">1 pote</option><option value="2">2 potes</option><option value="3">3 potes</option><option value="4" selected>4 potes</option></select></label>
+<label><span>Qui peut entrer</span><select name="amis_seuls" class="choix"><option value="false">Avec le code</option><option value="true">Potes enregistrés</option></select></label>
+<label><span>Retirer les inactifs</span><select name="inactif" class="choix"><option value="0">Jamais</option><option value="10">Après 10 min</option><option value="30">Après 30 min</option><option value="60">Après 1 h</option></select></label>
+<label><span>Qualité du son</span><select name="son" class="choix"><option value="64">Légère</option><option value="128" selected>Normale</option><option value="256">Max</option></select></label>
+<label><span>Format de l'image<small>H264 si un pote a des soucis d'image</small></span><select name="h264" class="choix"><option value="false">Auto</option><option value="true">H264 seulement</option></select></label>
+<button class="btn" id="webfin" hidden>Fermer le lien web</button></div>
+<div id="menage" popover><b>Faire de la place ?</b><p>Canapé tournera mieux si le reste est fermé. Enregistre ton travail avant : ce qui ne l'est pas sera perdu.</p><ul></ul>
+<button class="btn grand oui">Tout fermer et rejoindre</button><button class="btn grand non">Rejoindre sans rien fermer</button></div>
+<div id="bilan" popover><b>Bilan de la partie</b><ul></ul><button class="btn grand">Copier</button></div>
+<div id="maj" class="glass" role="status" hidden><span></span><button class="btn go">Mettre à jour</button><button class="btn">Plus tard</button></div>
+<div id="toast" class="glass" role="status"></div>
+<div id="dead" role="alert"><span>Canapé est arrêté</span><small>Ferme cette fenêtre et relance Canapé.</small></div>
+<script src="app.js"></script></body></html>

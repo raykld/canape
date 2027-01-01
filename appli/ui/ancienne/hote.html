@@ -1,0 +1,176 @@
+<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Canapé</title><link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛋️</text></svg>">
+<style>:root{--mur:#14464c;--nuit:#082429;--velours:#dfac34;--ombre:#a87c1c;--clair:#f3f8f4;--doux:#c3dbd8;--alerte:#ffc2b3;
+--titre:Bahnschrift,'DIN Alternate','Roboto Condensed','Arial Narrow',sans-serif;
+--ressort:linear(0,.009,.035 2.1%,.141,.281 6.7%,.723 12.9%,.938 16.7%,1.017,1.077,1.121,1.149 24.3%,1.159,1.163,1.161,1.154 29.9%,1.129 32.8%,1.051 39.6%,1.017 43.1%,.991,.977 51%,.974 53.8%,.975 57.1%,.997 69.8%,1.003 76.9%,1.004 83.8%,1)}
+*{box-sizing:border-box}html,body{margin:0;height:100%}
+body{background:var(--mur);color:var(--clair);font:15px/1.45 'Segoe UI Variable Text','Segoe UI',system-ui,sans-serif;overflow:hidden}
+button,input{font:inherit;color:inherit}:focus-visible{outline:3px solid #9be2ff;outline-offset:3px}[hidden]{display:none!important}
+/* le salon : c'est lui que le verre deforme */
+#scene{position:fixed;inset:0;overflow:hidden;background:linear-gradient(#1a565c,#0f3c42 70%,#082429 70%,#0b2d32)}
+#scene i{position:absolute;width:62vmax;height:62vmax;border-radius:50%;animation:lampe 26s ease-in-out infinite alternate}
+#scene i:nth-of-type(1){left:-22vmax;top:-26vmax;background:radial-gradient(closest-side,#f0a24acc,#f0a24a00)}
+#scene i:nth-of-type(2){right:-20vmax;top:-18vmax;background:radial-gradient(closest-side,#2fb9b0bb,#2fb9b000);animation-duration:33s;animation-delay:-9s}
+#scene i:nth-of-type(3){left:24vw;bottom:-34vmax;background:radial-gradient(closest-side,#e0607688,#e0607600);animation-duration:29s;animation-delay:-17s}
+@keyframes lampe{to{transform:translate(7vmax,5vmax) scale(1.18)}}
+#amb{position:absolute;inset:-8%;width:116%;height:116%;opacity:0;filter:blur(46px) saturate(1.5);transition:opacity 1.2s}.on #amb{opacity:.6}
+.on #scene i,.live #scene i{animation-play-state:paused}
+/* le verre */
+.glass{position:relative;border-radius:24px;background:rgba(7,33,38,var(--teinte,.5));-webkit-backdrop-filter:blur(12px) saturate(1.5);backdrop-filter:var(--lentille,blur(12px) saturate(1.5));
+box-shadow:inset 1.5px 1.5px 1px -.5px #ffffff9c,inset -1.5px -1.5px 1px -.5px #ffffff5c,inset 0 0 22px #ffffff14,0 14px 36px #00151955}
+.glass::before{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .35s;background:radial-gradient(200px circle at var(--mx,50%) var(--my,0%),#ffffff38,#ffffff00 70%)}
+.glass:hover::before{opacity:1}.glass>*{position:relative}
+.btn{border:0;cursor:pointer;border-radius:999px;padding:9px 17px;min-height:38px;background:#ffffff24;transition:transform .7s var(--ressort),background .2s,opacity .2s;white-space:nowrap}
+.btn:hover{background:#ffffff3a}.btn:active{transform:scale(.92,.86);transition-duration:.12s}.btn:disabled{opacity:.5;cursor:default;transform:none}
+.btn.go{background:var(--clair);color:#0a282d;font-weight:650}.btn.go:hover{background:#fff}
+/* choix a bascule, avec la goutte qui glisse */
+.seg{position:relative;display:flex;padding:3px;border-radius:999px;background:#00000040}.seg label{position:relative;z-index:1;cursor:pointer}
+.seg input{position:absolute;opacity:0;inset:0;margin:0;pointer-events:none}.seg span{display:block;padding:6px 15px;border-radius:999px;color:var(--doux);transition:color .25s}.seg input:checked+span{color:#fff}.seg input:focus-visible+span{outline:3px solid #9be2ff}
+.seg b{position:absolute;top:3px;bottom:3px;left:0;border-radius:999px;background:#ffffff2e;box-shadow:inset 1px 1px 1px -.3px #ffffffa8,inset -1px -1px 1px -.3px #ffffff55,0 2px 8px #0004;transition:transform .75s var(--ressort),width .4s}
+.sw{display:flex;align-items:center;gap:8px;cursor:pointer;font-size:13px;line-height:1.15}.sw input{appearance:none;flex:none;margin:0;width:38px;height:23px;border-radius:99px;background:#0006;position:relative;cursor:pointer;transition:background .3s}
+.sw input::after{content:'';position:absolute;left:2px;top:2px;width:19px;height:19px;border-radius:99px;background:#fff;transition:transform .7s var(--ressort),width .2s}.sw input:checked{background:#2f9d62}.sw input:checked::after{transform:translateX(15px)}.sw input:active::after{width:24px}
+/* le canape */
+#couch{position:relative;display:grid;grid-template-columns:36px repeat(5,minmax(0,1fr)) 36px;width:min(1120px,100% - 24px);margin:0 auto;align-items:end}
+.arm{height:72%;background:linear-gradient(90deg,var(--ombre),#c4932a);border-radius:20px 20px 0 0}.arm:last-child{transform:scaleX(-1)}
+.seat{position:relative;height:var(--dos,184px)}
+.head{position:absolute;left:50%;top:-56px;width:84px;height:104px;margin-left:-42px;border-radius:42px 42px 30px 30px;background:radial-gradient(circle at 34% 24%,#ffffff8c,#fff0 46%),var(--c);color:#082429;font:700 30px/64px var(--titre);text-align:center;transform:translateY(90px) scale(.8,.9);transform-origin:50% 100%;transition:transform .35s ease-in}
+.seat.in .head{transform:none;transition:transform .95s var(--ressort)}
+.cush{position:absolute;inset:0;border-radius:24px 24px 0 0;background:radial-gradient(circle at 50% 50%,#7a5810 0 3px,#0000 4px) 0 0/44px 44px,radial-gradient(circle at 50% 50%,#7a5810 0 3px,#0000 4px) 22px 22px/44px 44px,repeating-linear-gradient(45deg,#8a641338 0 1.5px,#0000 1.5px 31.1px),repeating-linear-gradient(-45deg,#8a641338 0 1.5px,#0000 1.5px 31.1px),linear-gradient(#e9b942,#c8962a);box-shadow:inset 2px 0 5px -2px #7a5810,inset -2px 0 5px -2px #7a5810,inset 0 5px 7px -3px #ffe8a8}
+.dot{flex:none;width:10px;height:10px;border-radius:50%;background:#ffffff4d;transition:background .3s}.ok .dot{background:#6fe3a0}.hit .dot{background:#fff;transition:none}
+#dead{position:fixed;inset:0;background:#082429f2;display:none;place-content:center;text-align:center;gap:6px;font:600 26px/1.3 var(--titre);z-index:9}#dead small{font:15px 'Segoe UI',system-ui,sans-serif;color:var(--doux)}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(prefers-reduced-transparency:reduce),(prefers-contrast:more){.glass{background:#0b3339!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border:1px solid #ffffff80}}
+#app{position:relative;height:100%;min-height:680px;display:grid;grid-template-rows:auto minmax(0,1fr) auto auto;padding-top:16px}
+body{overflow:auto}
+header{display:flex;align-items:center;gap:10px 22px;flex-wrap:wrap;padding:12px 14px 12px 26px;margin:0 auto;width:min(1080px,100% - 32px);z-index:2;border-radius:32px!important}
+h1{font:700 28px/1 var(--titre);margin:0 auto 0 0}
+.inv{display:flex;align-items:center;gap:12px}.inv small{color:var(--doux);font-size:13px}#code{font:700 25px/1 var(--titre);letter-spacing:.06em;user-select:all}
+#net{flex-basis:100%;margin:0 0 4px;color:var(--alerte)}#net:empty{display:none}#net .btn{margin-left:10px;padding:4px 14px;min-height:30px;color:#fff}
+main{display:grid;place-items:center;padding:20px 24px;min-height:0;container-type:size}
+#tv{position:relative;aspect-ratio:16/9;width:min(100cqw,(100cqh)*16/9,820px);background:radial-gradient(120% 90% at 50% 0,#0c2b30,#04161a);border-radius:18px;box-shadow:0 0 0 9px #03100f,0 0 0 10px #ffffff2e,0 30px 60px #0007;display:grid;place-items:center;text-align:center;overflow:hidden}
+#tv video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;clip-path:inset(49.6% 0 round 4px);opacity:0}
+.on #tv video{opacity:1;clip-path:inset(0);transition:opacity .12s,clip-path .55s .1s cubic-bezier(.2,.9,.2,1)}
+#off{padding:16px;transition:opacity .2s}#off p{margin:0 0 18px;font:600 26px/1.2 var(--titre)}#off .btn{padding:13px 28px;font-size:17px}.on #off{opacity:0;visibility:hidden}#sv{display:block;margin-top:12px;color:var(--alerte)}
+#dock{display:flex;gap:10px 18px;align-items:center;justify-content:center;flex-wrap:wrap;width:max-content;max-width:calc(100% - 32px);margin:0 auto 84px;padding:9px 12px;border-radius:32px!important;z-index:2}#dock>span{color:var(--doux);font-size:14px;max-width:44ch}
+.opt{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--doux)}
+.plate{position:absolute!important;left:8px;right:8px;bottom:12px;top:22px;border-radius:20px!important;padding:13px 14px 11px;display:flex;flex-direction:column;gap:2px;--teinte:.54;transition:opacity .4s,transform .7s var(--ressort)}
+.plate b{font:700 20px/1.2 var(--titre);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.st{font-size:13px;min-height:19px;color:var(--doux)}
+.pad{font-size:13px;display:flex;align-items:center;gap:7px}.pad span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.act{margin-top:auto;display:flex;justify-content:space-between;align-items:center;gap:6px}.act .sw{gap:6px;font-size:12.5px}.act .btn{padding:4px 10px;min-height:30px;font-size:13px}
+.seat:not(.in) .plate{top:auto;bottom:70px;padding:9px 12px;text-align:center;--teinte:.5;border-radius:99px!important}.seat:not(.in) .plate b{font:14px/1.3 'Segoe UI Variable Text','Segoe UI',system-ui,sans-serif}.seat:not(.in) :is(.st,.pad,.act){display:none}
+.seat.moi .plate{bottom:auto}
+@media(max-width:1040px){.act{flex-wrap:wrap}}@media(max-width:1040px){#couch{--dos:226px}}
+</style><body>
+<div id="scene"><i></i><i></i><i></i><canvas id="amb" width="32" height="18"></canvas></div>
+<div id="app">
+<header class="glass"><h1>Canapé</h1>
+<div class="seg" id="snet" role="radiogroup" aria-label="Où sont tes potes"><label><input type="radio" name="net" value="0" checked><span>Même wifi</span></label><label><input type="radio" name="net" value="1"><span>À distance</span></label></div>
+<div class="inv"><small>Code</small><span id="code"></span><button class="btn go" id="copy">Copier l'invitation</button></div>
+<p id="net" role="status"></p></header>
+<main><div id="tv"><video id="pv" muted autoplay playsinline></video><div id="off"><p>La télé est éteinte</p><button class="btn go" id="screen">Partager l'écran</button><span id="sv" role="status"></span></div></div></main>
+<div id="dock" class="glass"><button class="btn" id="audio">Ajouter le son du jeu</button><span id="sa" role="status">Choisis la fenêtre du jeu : Discord ne sera pas entendu.</span>
+<div class="opt"><span title="Chacun choisit sa qualité chez lui, jusqu'à cette limite">Image max</span><div class="seg" id="sres" role="radiogroup" aria-label="Qualité maximum de l'image"><label><input type="radio" name="res" value="720"><span>720p</span></label><label><input type="radio" name="res" value="1080"><span>1080p</span></label><label><input type="radio" name="res" value="1440" checked><span>1440p</span></label></div></div>
+<div class="opt"><span>Images/s</span><div class="seg" id="sfps" role="radiogroup" aria-label="Images par seconde"><label><input type="radio" name="fps" value="30" checked><span>30</span></label><label><input type="radio" name="fps" value="60"><span>60</span></label></div></div><button class="btn" id="cut" hidden>Couper l'écran</button></div>
+<div id="couch"></div></div>
+<div id="dead"><span>Canapé est arrêté</span><small>Ferme cette fenêtre et relance Lancer.bat.</small></div>
+<script>const $=i=>document.getElementById(i),calm=matchMedia('(prefers-reduced-motion:reduce)').matches,flat=matchMedia('(prefers-reduced-transparency:reduce),(prefers-contrast:more)').matches;
+const spring=getComputedStyle(document.documentElement).getPropertyValue('--ressort').trim(),move=(el,k,o)=>calm?null:el.animate(k,{duration:800,easing:spring,...o});
+// ---- vraie lentille : le bord du verre devie ce qu'il y a derriere (carte de deplacement calculee a la taille de l'element)
+const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('style','position:absolute;width:0;height:0');svg.setAttribute('aria-hidden','true');document.body.append(svg);const lenses={};
+function lensFor(w,h,r,bez,pow,blur){const id=`l${w}x${h}x${r}x${bez}x${pow}`;if(!lenses[id]){lenses[id]=1;const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d'),d=x.createImageData(w,h),a=d.data;
+ for(let j=0,p=0;j<h;j++)for(let i=0;i<w;i++,p+=4){const X=i+.5-w/2,Y=j+.5-h/2,qx=Math.abs(X)-w/2+r,qy=Math.abs(Y)-h/2+r,mx=Math.max(qx,0),my=Math.max(qy,0),l=Math.hypot(mx,my),dist=-(l+Math.min(Math.max(qx,qy),0)-r);
+  let nx=0,ny=0;if(l>0){nx=mx/l*Math.sign(X);ny=my/l*Math.sign(Y)}else if(qx>qy)nx=Math.sign(X);else ny=Math.sign(Y);
+  const t=Math.max(0,1-dist/bez),m=t*t;a[p]=128-nx*m*127;a[p+1]=128-ny*m*127;a[p+2]=128;a[p+3]=255}
+ x.putImageData(d,0,0);
+ svg.insertAdjacentHTML('beforeend',`<filter id="${id}" filterUnits="userSpaceOnUse" x="0" y="0" width="${w}" height="${h}" color-interpolation-filters="sRGB"><feImage href="${c.toDataURL()}" x="0" y="0" width="${w}" height="${h}" preserveAspectRatio="none" result="m"/><feDisplacementMap in="SourceGraphic" in2="m" scale="${pow}" xChannelSelector="R" yChannelSelector="G"/></filter>`)}
+ return `blur(${blur}px) url(#${id}) saturate(1.5)`}
+function lens(el,{bez=22,pow=70,blur=5}={}){if(flat)return;const go=()=>{const w=el.offsetWidth,h=el.offsetHeight;if(w<20||h<20)return;const r=Math.min(parseFloat(getComputedStyle(el).borderTopLeftRadius)||0,w/2,h/2);el.style.setProperty('--lentille',lensFor(w,h,Math.round(r),Math.min(bez,Math.round(h/2)),pow,blur))};let t;new ResizeObserver(()=>{clearTimeout(t);t=setTimeout(go,60)}).observe(el);go()}
+addEventListener('pointermove',e=>{const g=e.target.closest?.('.glass');if(g){const r=g.getBoundingClientRect();g.style.setProperty('--mx',e.clientX-r.left+'px');g.style.setProperty('--my',e.clientY-r.top+'px')}},{passive:true});
+// ---- choix a bascule
+function seg(el){const b=document.createElement('b');el.prepend(b);const go=()=>{const s=el.querySelector('input:checked+span');if(!s||!s.offsetWidth)return;const x=s.parentNode.offsetLeft;if(b.x!==undefined&&b.x!==x)move(b,[{scale:'1'},{scale:'1.22 .84',offset:.18},{scale:'1'}],{duration:620,easing:'ease-out'});b.x=x;b.style.width=s.offsetWidth+'px';b.style.transform=`translateX(${x}px)`};el.addEventListener('change',go);new ResizeObserver(go).observe(el);return go}
+// ---- canape : place 2 = le pc du jeu, au milieu
+const COL=['#ff9384','#8fd2ff','#f3f8f4','#c6b2ff','#86e0ae'],ini=n=>([...n.trim()][0]||'?').toUpperCase();
+function couch(plate){$('couch').innerHTML='<div class="arm"></div>'+COL.map(c=>`<div class="seat" style="--c:${c}"><div class="head"></div><div class="cush"></div><div class="plate glass">${plate}</div></div>`).join('')+'<div class="arm"></div>';return[...document.querySelectorAll('.seat')]}
+function bump(seat){const n=performance.now();if(n-(seat.t||0)<140)return;seat.t=n;move(seat.querySelector('.head'),[{transform:'none'},{transform:'scale(1.09,.88)',offset:.2},{transform:'none'}],{duration:480})}
+const V=new Map(),ICE={iceServers:[{urls:'stun:stun.l.google.com:19302'}]},B=document.body.classList,fps=()=>+document.querySelector('[name=fps]:checked').value,res=()=>+document.querySelector('[name=res]:checked').value,vid=(h=res())=>({width:{max:h*16/9},height:{max:h},frameRate:{ideal:fps(),max:fps()}});let vt,at,info={};
+const ws=new WebSocket(`ws://${location.host}/ws/host`),tx=m=>ws.readyState===1&&ws.send(JSON.stringify(m));
+const S=couch('<b>Place libre</b><span class="st"></span><span class="pad"><i class="dot"></i><span></span></span><div class="act"><label class="sw"><input type="checkbox"><span>Clavier<br>et souris</span></label><button class="btn">Virer</button></div>');
+S.forEach(s=>lens(s.querySelector('.plate'),{bez:24,pow:95,blur:2}));lens(document.querySelector('header'));lens($('dock'));const segNet=seg($('snet'));seg($('sfps'));seg($('sres'));
+{const s=S[2];s.classList.add('in','moi');s.querySelector('b').textContent='Toi';s.querySelector('.head').textContent='T';s.querySelector('.st').textContent='Ce pc';s.querySelector('.act').remove();s.querySelector('.pad').remove()}
+const hang=v=>{if(v.pc){const p=v.pc;v.pc=null;p.close()}},q=(v,s)=>v.el.querySelector(s);
+function sit(m){const el=S[m.seat],v={id:m.id,name:m.name,want:m.want,el,pc:null,pend:[]};V.set(m.id,v);el.classList.add('in');
+ q(v,'b').textContent=q(v,'b').title=m.name;q(v,'.head').textContent=ini(m.name);q(v,'.st').textContent='Connexion…';padState(v,false);move(q(v,'.plate'),[{scale:'.86'},{scale:'1'}]);
+ const k=q(v,'input');k.checked=false;k.onchange=()=>tx({type:'kbm',id:v.id,on:k.checked});q(v,'button').onclick=()=>tx({type:'kick',id:v.id});call(v);V.forEach(tune)}
+function leave(v){hang(v);clearTimeout(v.hit);const el=v.el;el.classList.remove('in');el.querySelector('b').textContent='Place libre';el.querySelector('b').title='';V.delete(v.id);V.forEach(tune)}
+function padState(v,on){const p=q(v,'.pad');p.classList.toggle('ok',on);p.lastChild.title=p.lastChild.textContent=on?'Manette - '+v.name:info.pad===false?'Manettes indisponibles':'Pas de manette'}
+function padHit(v){const p=q(v,'.pad');if(!p.classList.contains('ok')&&info.pad)padState(v,true);p.classList.add('hit');bump(v.el);clearTimeout(v.hit);v.hit=setTimeout(()=>p.classList.remove('hit'),120)}
+// ---- invitation
+const link=()=>info.net==='off'?info.lan:info.public;
+function showInfo(){$('code').textContent=info.code;document.querySelector(`[name=net][value="${info.net==='off'?0:1}"]`).checked=true;segNet();$('copy').disabled=!link();
+ const n=$('net');n.textContent={starting:'Création du lien, quelques secondes…',error:'Le lien à distance est coupé. Rebascule sur « À distance » pour en refaire un.',missing:'Pour jouer à distance, il faut installer cloudflared (gratuit).'}[info.net]||(info.lan||info.net==='on'?'':'Aucun réseau trouvé : vérifie ta connexion.');
+ if(info.net==='missing'&&info.canInstall){const b=document.createElement('button');b.className='btn';b.textContent='Installer';b.onclick=()=>{tx({type:'install'});b.textContent="Quand c'est fini, clique ici";b.onclick=()=>tx({type:'net',on:true})};n.append(b)}
+ if(!info.pad){n.append(' Manettes indisponibles : relance Lancer.bat et accepte le driver ViGEmBus.');n.title=info.padError||''}}
+document.querySelectorAll('[name=net]').forEach(r=>r.onchange=()=>tx({type:'net',on:r.value==='1'}));
+$('copy').onclick=async()=>{const t=`Viens jouer : ${link()}/#${info.code}`;try{await navigator.clipboard.writeText(t);$('copy').textContent='Invitation copiée';move($('copy'),[{scale:'1'},{scale:'1.08 .9',offset:.2},{scale:'1'}],{duration:500})}catch{prompt('Copie ce lien :',t)}setTimeout(()=>$('copy').textContent="Copier l'invitation",2000)};
+ws.onclose=()=>{V.forEach(hang);$('dead').style.display='grid'};
+ws.onmessage=async({data})=>{const m=JSON.parse(data),v=V.get(m.id);
+ if(m.type==='info'){info=m;showInfo()}
+ else if(m.type==='viewer')sit(m);
+ else if(!v)return;
+ else if(m.type==='viewer-left')leave(v);
+ else if(m.type==='want'){v.want=m.want;V.forEach(tune)}
+ else if(m.type==='answer'&&v.pc){await v.pc.setRemoteDescription({type:'answer',sdp:boost(m.sdp.sdp)});for(const c of v.pend.splice(0))await v.pc.addIceCandidate(c).catch(()=>{})}
+ else if(m.type==='ice'&&v.pc){v.pc.remoteDescription?await v.pc.addIceCandidate(m.c).catch(()=>{}):v.pend.push(m.c)}};
+// ---- video : chaque personne recoit la sienne, a la qualite qu'elle demande
+const CODECS=RTCRtpSender.getCapabilities('video').codecs,high=c=>/profile-level-id=64/.test(c.sdpFmtpLine),H264=CODECS.filter(c=>c.mimeType==='video/H264').sort((a,b)=>high(b)-high(a)),HEVC=CODECS.filter(c=>c.mimeType==='video/H265');
+// 1440p : jusqu'a 2 personnes en 60 images/s, 4 en 30. Au-dela l'encodage prend 200 ms, injouable
+const want=v=>Math.min(v.want.res,res(),V.size*fps()>120?1080:1440);
+// Reduire l'image coute tres cher (15 ms d'encodage -> 200 ms) : la capture se cale sur la plus haute
+// qualite demandee, et seuls ceux qui veulent moins recoivent une copie reduite.
+const cuts=new Map(),maxi=()=>V.size?Math.max(...[...V.values()].map(want)):Math.min(1080,res()),fit=async(t,r)=>{const k=r+'/'+fps();if(t.fit!==k){t.fit=k;await t.applyConstraints(vid(r)).catch(console.warn)}return t};
+async function cut(r){await fit(vt,maxi());if(!vt||r===maxi())return vt;let t=cuts.get(r);if(!t){t=vt.clone();t.contentHint='motion';cuts.set(r,t)}return fit(t,r)}
+function trim(){const used=new Set([...V.values()].map(want));for(const[r,t]of cuts)if(!vt||r===maxi()||!used.has(r)){t.stop();cuts.delete(r)}}
+// Chrome demarre a 0,3 Mb/s et met 10 s a monter : image baveuse au debut. On part de plus haut.
+function boost(sdp){const g='x-google-start-bitrate='+(info.net==='off'?6000:3000);
+ for(const[,p]of sdp.matchAll(/a=rtpmap:(\d+) H26[45]\//g))sdp=sdp.replace(new RegExp(`(a=fmtp:${p} [^\\r\\n]*)`),`$1;${g}`);return sdp}
+// (une fois connecte : avant, la negociation en cours fait rejeter le reglage)
+function tune(v){return v.tuning=(v.tuning||Promise.resolve()).then(()=>tune1(v)).catch(console.warn)}
+async function tune1(v){if(!vt||v.pc?.connectionState!=='connected')return;const r=want(v),t=await cut(r);if(!vt||v.pc?.connectionState!=='connected')return;if(v.snd.track!==t)await v.snd.replaceTrack(t);if([...V.values()].every(x=>x.snd?.track!==cuts.get(maxi())))trim();
+ const p=v.snd.getParameters(),n=V.size;p.degradationPreference='maintain-resolution';
+ // H265 : plus beau, mais la carte ne suit que pour une personne en Max. AV1 : Chrome le calcule sur le processeur, donc non.
+ const solo=[...V.values()].filter(x=>want(x)===1440).length===1,hevc=r===1440&&solo&&v.want.hevc,h264=p.codecs.filter(c=>c.mimeType==='video/H264');
+ const c=hevc&&p.codecs.find(c=>c.mimeType==='video/H265')||h264.find(high)||h264[0];
+ for(const e of p.encodings){e.scaleResolutionDownBy=1;if(c)e.codec=c;
+  e.maxBitrate={720:6,1080:12,1440:20}[r]*(info.net!=='off'&&n>2?.7:1)*1e6;e.maxFramerate=fps();e.priority='high';e.networkPriority='high'}
+ await v.snd.setParameters(p)}
+async function call(v){hang(v);v.pend=[];
+ if(!vt){q(v,'.st').textContent="Attend l'image";tx({type:'status',id:v.id,text:"L'écran n'est pas encore partagé. Ça arrive."});return}
+ const p=v.pc=new RTCPeerConnection(ICE);p.onicecandidate=e=>e.candidate&&tx({type:'ice',id:v.id,c:e.candidate});
+ p.onconnectionstatechange=()=>{if(p!==v.pc)return;if(p.connectionState==='connected')tune(v);if(p.connectionState==='failed')q(v,'.st').textContent='Réseau bloqué'};
+ const dc=p.createDataChannel('input');dc.onmessage=e=>{if(p!==v.pc)return;const d=JSON.parse(e.data);tx({type:'input',id:v.id,e:d});if(d.t==='g')padHit(v);else if(d.t==='gx')padState(v,false)};
+ dc.onclose=()=>{if(p===v.pc||!v.pc)tx({type:'gone',id:v.id})};
+ const s=new MediaStream([vt]),t=p.addTransceiver(vt,{direction:'sendonly',streams:[s]});v.snd=t.sender;
+ v.au=p.addTransceiver('audio',{direction:'sendonly',streams:[s]}).sender;if(at)v.au.replaceTrack(at);
+ // H264 profil High d'abord : encode par la carte graphique, et bien plus net que le profil de base
+ t.setCodecPreferences([...H264,...HEVC,...CODECS.filter(x=>!H264.includes(x)&&!HEVC.includes(x))]);
+ await p.setLocalDescription();tx({type:'offer',id:v.id,sdp:p.localDescription})}
+function tvOff(){vt=null;trim();$('pv').srcObject=null;B.remove('on');$('cut').hidden=true;
+ for(const v of V.values()){hang(v);q(v,'.st').textContent="Attend l'image";tx({type:'gone',id:v.id});tx({type:'status',id:v.id,text:"L'écran n'est plus partagé."})}}
+$('screen').onclick=async()=>{$('sv').textContent='';try{
+ const s=await navigator.mediaDevices.getDisplayMedia({video:{displaySurface:'monitor',...vid(maxi())},audio:false,monitorTypeSurfaces:'include'});
+ const t=s.getVideoTracks()[0];if((t.getSettings().displaySurface||'monitor')!=='monitor'){t.stop();$('sv').textContent='Choisis « Écran entier » : avec une fenêtre, la souris serait décalée.';return}
+ vt=t;vt.contentHint='motion';vt.onended=tvOff;$('pv').srcObject=s;B.add('on');$('cut').hidden=false;V.forEach(call)}
+ catch(e){$('sv').textContent=e.name==='NotAllowedError'?'Partage annulé.':'Partage impossible ('+e.name+').'}};
+$('cut').onclick=()=>{if(vt){vt.stop();tvOff()}};
+for(const i of['sfps','sres'])$(i).addEventListener('change',async()=>{if(vt)await fit(vt,maxi());V.forEach(tune)});
+$('audio').onclick=async()=>{if(at){at.stop();at=null;V.forEach(v=>v.pc&&v.au.replaceTrack(null));$('audio').textContent='Ajouter le son du jeu';$('sa').textContent='Son coupé.';return}
+ try{const s=await navigator.mediaDevices.getDisplayMedia({video:{displaySurface:'window'},audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false},windowAudio:'window',systemAudio:'exclude',monitorTypeSurfaces:'exclude'});
+ s.getVideoTracks().forEach(t=>t.stop());const t=s.getAudioTracks()[0];
+ if(!t){$('sa').textContent="Pas de son : recommence et active l'audio en bas de la fenêtre de choix.";return}
+ at=t;at.contentHint='music';at.onended=()=>{if(at===t){at=null;$('audio').textContent='Ajouter le son du jeu';$('sa').textContent='Son coupé.'}};
+ $('audio').textContent='Couper le son';$('sa').textContent='Tes potes entendent le jeu.';V.forEach(v=>v.pc&&v.au.replaceTrack(at))}
+ catch(e){$('sa').textContent=e.name==='NotAllowedError'?'Son annulé.':'Son impossible ('+e.name+').'}};
+// la lumiere de la tele eclaire le salon : une mini image de 32x18, donc ca coute rien
+const amb=$('amb').getContext('2d');setInterval(()=>{if(vt&&!document.hidden&&$('pv').readyState>1)amb.drawImage($('pv'),0,0,32,18)},250);
+setInterval(()=>V.forEach(async v=>{if(!v.pc||v.pc.connectionState!=='connected')return;(await v.pc.getStats()).forEach(r=>{if(r.type==='outbound-rtp'&&r.kind==='video'&&v.pc){
+ const l={cpu:'ton pc sature',bandwidth:'connexion limite'}[r.qualityLimitationReason];q(v,'.st').textContent=`${r.frameHeight||0}p à ${Math.round(r.framesPerSecond||0)} fps${l?', '+l:''}`}})}),1000);
+</script></body></html>
